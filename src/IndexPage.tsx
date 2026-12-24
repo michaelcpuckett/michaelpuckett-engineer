@@ -1,24 +1,18 @@
 import React from "react";
 import slugify from "react-slugify";
 import data from "./data";
-import jsonLd from "./getStructuredData";
 
 export function IndexPage() {
   return (
     <>
-      <div className="site-background" aria-hidden="true">
-        <span className="site-background__blob site-background__blob--one"></span>
-        <span className="site-background__blob site-background__blob--two"></span>
-        <span className="site-background__blob site-background__blob--three"></span>
-      </div>
-      <div className="container">
+      <div className="glowing-background"></div>
+      <div className="max-w-2xl self-center mx-8">
         <Nav />
         <Header />
         <Main>
           <ExperienceSection />
           <EducationSection />
         </Main>
-        <StructuredData />
       </div>
     </>
   );
@@ -28,9 +22,7 @@ export function Head() {
   return (
     <>
       <meta charSet="utf-8" />
-      <title>
-        {data.name + " - " + data.jobTitle + " | " + data.additionalTitle}
-      </title>
+      <title>{data.name + " - " + data.description}</title>
       <meta name="description" content={data.description} />
       <meta
         name="viewport"
@@ -65,44 +57,47 @@ export function Head() {
 }
 
 function Main({ children }: React.PropsWithChildren) {
-  return <main>{children}</main>;
+  return <main className="gap-8 mb-16">{children}</main>;
 }
 
 function Nav() {
   return (
-    <nav>
-      <div className="nav__region">
-        <a href={"mailto:" + data.email}>Email</a>
-        {data.links.map((link) => (
-          <a key={link.href} href={link.href} target="_blank">
+    <nav className="flex-row flex-wrap justify-between gap-8 pt-16">
+      <div className="flex-row flex-wrap gap-8">
+        {data.externalLinks.map((link) => (
+          <a
+            key={link.href}
+            href={link.href}
+            target="_blank"
+            className="underline underline-offset-4 hover:text-(--swatch--300)"
+          >
             {link.text}
           </a>
         ))}
       </div>
-      <div className="nav__region">
-        <a href="/michael_puckett_resume.pdf" target="_blank">
-          PDF Résumé
+      {data.internalLinks.map((link) => (
+        <a
+          key={link.href}
+          href={link.href}
+          target="_blank"
+          className="underline underline-offset-4 hover:text-(--swatch--300)"
+        >
+          {link.text}
         </a>
-      </div>
+      ))}
     </nav>
   );
 }
 
 function Header() {
   return (
-    <header role="banner">
-      <h1>
-        <span className="h1__name">{data.name}</span>
-      </h1>
-      <p>
-        I'm a <strong>creative technologist</strong> with extensive experience
-        building user-friendly digital products.
-      </p>
-      <img
-        hidden
-        alt="Headshot photo of Michael Puckett"
-        src="https://michaelpuckett.engineer/michael_puckett_avatar.png"
-      />
+    <header role="banner" className="my-16 gap-4">
+      <h1 className="text-7xl font-bold text-center">{data.name}</h1>
+      <div className="max-w-xl self-center">
+        <p className="text-xl text-center text-balance">
+          {data.descriptionMarkup}
+        </p>
+      </div>
     </header>
   );
 }
@@ -110,37 +105,48 @@ function Header() {
 function ExperienceSection() {
   return (
     <section aria-labelledby="section-header-experience">
-      <h2 id="section-header-experience">Experience</h2>
-      <ul className="card-list" role="list">
+      <h2 id="section-header-experience" className="sr-only">
+        Experience
+      </h2>
+      <div role="list" className="gap-8">
         {data.experience.map((item) => {
           const id = slugify(item.heading);
 
           return (
-            <li className="card-item" key={id} aria-labelledby={id}>
-              <div className="card__header">
-                <div className="card__heading">
-                  <h3 id={id} aria-owns={id + " " + id + "-detail"}>
-                    {item.heading}
-                  </h3>
-                  <p className="card__detail" id={id + "-detail"}>
-                    {item.detail}
-                  </p>
-                </div>
-                <Dates startDate={item.startDate} endDate={item.endDate} />
-              </div>
-              {item.contentHtml}
-              <h4 className="visually-hidden">Technologies Used</h4>
-              <ul className="tags" role="list">
+            <div
+              role="listitem"
+              className="border border-(--swatch--700) rounded-lg p-8"
+              key={id}
+              aria-labelledby={id}
+            >
+              <h3
+                id={id}
+                aria-owns={id + " " + id + "-detail"}
+                className="text-2xl font-bold"
+              >
+                {item.heading}
+              </h3>
+              <p id={id + "-detail"}>{item.detail}</p>
+              <Dates startDate={item.startDate} endDate={item.endDate} />
+              <ul role="list" className="list-disc pl-4 my-4 gap-2">
+                {item.contentMarkup}
+              </ul>
+              <h4 className="sr-only">Technologies Used</h4>
+              <ul className="gap-4 flex-row flex-wrap justify-end" role="list">
                 {item.tags.map((tag) => (
-                  <li key={tag} className="tag" data-tag={tag.toLowerCase()}>
+                  <li
+                    key={tag}
+                    className="text-xs border border-(--swatch--700) rounded-lg px-2 py-1"
+                    data-tag={tag.toLowerCase()}
+                  >
                     {tag}
                   </li>
                 ))}
               </ul>
-            </li>
+            </div>
           );
         })}
-      </ul>
+      </div>
     </section>
   );
 }
@@ -148,29 +154,36 @@ function ExperienceSection() {
 function EducationSection() {
   return (
     <section aria-labelledby="section-header-education">
-      <h2 id="section-header-education">Education</h2>
-      <ul className="card-list" role="list">
+      <h2 id="section-header-education" className="sr-only">
+        Education
+      </h2>
+      <div role="list" className="gap-8">
         {data.education.map((item) => {
           const id = slugify(item.heading);
 
           return (
-            <li className="card-item" key={id} aria-labelledby={id}>
-              <div className="card__header">
-                <div className="card__heading">
-                  <h3 id={id} aria-owns={id + " " + id + "-detail"}>
-                    {item.heading}
-                  </h3>
-                  <p className="card__detail" id={id + "-detail"}>
-                    {item.detail}
-                  </p>
-                </div>
-                <Dates startDate={item.startDate} endDate={item.endDate} />
-              </div>
-              {item.contentHtml}
-            </li>
+            <div
+              role="listitem"
+              className="border border-(--swatch--700) rounded-lg p-8"
+              key={id}
+              aria-labelledby={id}
+            >
+              <h3
+                id={id}
+                aria-owns={id + " " + id + "-detail"}
+                className="text-2xl font-bold"
+              >
+                {item.heading}
+              </h3>
+              <p id={id + "-detail"}>{item.detail}</p>
+              <Dates startDate={item.startDate} endDate={item.endDate} />
+              <ul role="list" className="list-disc pl-4 my-4 gap-2">
+                {item.contentMarkup}
+              </ul>
+            </div>
           );
         })}
-      </ul>
+      </div>
     </section>
   );
 }
@@ -254,48 +267,24 @@ function Dates({ startDate, endDate }: { startDate: string; endDate: string }) {
   const getDisplayFormat = ({ isPresent, shortMonth, year }: DateParts) => {
     return (
       <>
-        <span className="dates__date__month">
-          {isPresent ? "Present" : shortMonth}
-        </span>
+        {isPresent ? "Present" : shortMonth}
         {isPresent ? null : <span className="dates__date__year"> {year}</span>}
       </>
     );
   };
 
-  const getMachineFormat = ({ isPresent, numericMonth, year }: DateParts) => {
-    return isPresent ? "" : `${year}-${numericMonth}`;
-  };
-
   const startDateDisplay = getDisplayFormat(startDateParts);
   const endDateDisplay = getDisplayFormat(endDateParts);
 
-  const startDateMachine = getMachineFormat(startDateParts);
-  const endDateMachine = getMachineFormat(endDateParts);
-
   return (
-    <p className="dates">
-      <time className="dates__date" dateTime={startDateMachine}>
-        {startDateDisplay}
-      </time>
-      <span className="dates__through"> &ndash; </span>
+    <p>
+      <span>{startDateDisplay}</span>
+      <span> &ndash; </span>
       {isPresent ? (
-        <span className="dates__date">{endDateDisplay}</span>
+        <span>{endDateDisplay}</span>
       ) : (
-        <time className="dates__date" dateTime={endDateMachine}>
-          {endDateDisplay}
-        </time>
+        <span>{endDateDisplay}</span>
       )}
     </p>
-  );
-}
-
-function StructuredData() {
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(jsonLd),
-      }}
-    />
   );
 }

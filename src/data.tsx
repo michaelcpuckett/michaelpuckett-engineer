@@ -1,11 +1,18 @@
 export default {
   name: "Michael Puckett",
-  jobTitle: "Software Engineer",
-  additionalTitle: "x-Google, x-Apple",
   description:
     "Creative technologist with extensive experience building user-friendly digital products.",
-  email: "michael@puckett.contact",
-  links: [
+  descriptionMarkup: (
+    <>
+      I'm a <b>creative technologist</b> with extensive experience building
+      user-friendly digital products.
+    </>
+  ),
+  externalLinks: [
+    {
+      href: "mailto:michael@puckett.contact",
+      text: "Email",
+    },
     {
       href: "https://linkedin.com/in/michaelcpuckett",
       text: "LinkedIn",
@@ -15,14 +22,20 @@ export default {
       text: "Github",
     },
   ],
+  internalLinks: [
+    {
+      href: "/michael_puckett_resume.pdf",
+      text: "PDF Résumé",
+    },
+  ],
   experience: [
     {
       heading: "Self-Employed (LLC)",
       detail: "Software Engineer",
       startDate: "January 2024",
       endDate: "Present",
-      contentHtml: (
-        <ul role="list">
+      contentMarkup: (
+        <>
           <li>
             Engineering scalable, high-performance applications for startups and
             agencies, including native mobile apps with React Native and web
@@ -33,38 +46,17 @@ export default {
             suggestions, personalized recommendations, and dynamic content
             generation, leveraging embeddings and large language models.
           </li>
-        </ul>
+        </>
       ),
-      tags: ["React", "React Native", "Next.js", "TypeScript", "AI/ML"],
+      tags: ["React", "React Native", "Next.js", "TypeScript", "AI"],
     },
-    /*{
-      heading: "Code Louisville",
-      detail: "Volunteer Mentor",
-      url: "https://code-you.org",
-      startDate: "October 2023",
-      endDate: "August 2025",
-      contentHtml: (
-        <ul role="list">
-          <li>
-            Teaching adult students the basics of client-side web development,
-            including HTML, CSS, and JavaScript.
-          </li>
-          <li>
-            Creating presentations, assignments, and quizzes to help educate
-            students.
-          </li>
-        </ul>
-      ),
-      tags: ["Mentorship"],
-    },*/
     {
       heading: "Google",
       detail: "UX Engineer",
-      url: "https://google.com",
       startDate: "May 2021",
       endDate: "December 2023",
-      contentHtml: (
-        <ul role="list">
+      contentMarkup: (
+        <>
           <li>
             Developed production web interfaces with clean, efficient, and
             maintainable TypeScript code, optimizing for performance and
@@ -84,18 +76,17 @@ export default {
             Architected coding scaffolds to simplify the creation of new
             projects.
           </li>
-        </ul>
+        </>
       ),
       tags: ["TypeScript"],
     },
     {
       heading: "LiveSchool",
-      url: "https://whyliveschool.com",
       detail: "UI Architect",
       startDate: "August 2018",
       endDate: "May 2021",
-      contentHtml: (
-        <ul role="list">
+      contentMarkup: (
+        <>
           <li>
             Upgraded a large codebase to Vue 2 and integrated Firebase for
             real-time changes that reflected immediately across open tabs and
@@ -105,34 +96,32 @@ export default {
             Collaborated closely with designers and stakeholders to craft
             architectural artifacts, including diagrams and documentation.
           </li>
-        </ul>
+        </>
       ),
       tags: ["Vue"],
     },
     {
       heading: "Humana",
-      url: "https://humana.com",
       detail: "Web Developer",
       startDate: "December 2016",
       endDate: "July 2018",
-      contentHtml: (
-        <ul role="list">
+      contentMarkup: (
+        <>
           <li>
             Built a library of accessible Vue 2 components for one of the
             nation's largest health insurance companies.
           </li>
-        </ul>
+        </>
       ),
       tags: ["Vue"],
     },
     {
       heading: "Apple",
-      url: "https://apple.com",
       detail: "UI Engineer",
       startDate: "October 2013",
       endDate: "June 2016",
-      contentHtml: (
-        <ul role="list">
+      contentMarkup: (
+        <>
           <li>
             Built interfaces to support product launches and transactions on
             Apple.com.
@@ -145,18 +134,17 @@ export default {
             Prepared coding guidelines for use by large engineering teams.
           </li>
           <li>Directed offshore teams to implement tools and libraries.</li>
-        </ul>
+        </>
       ),
       tags: ["JavaScript"],
     },
     {
       heading: "CNN",
-      url: "https://cnn.com",
       detail: "Web Developer",
       startDate: "April 2013",
       endDate: "October 2013",
-      contentHtml: (
-        <ul role="list">
+      contentMarkup: (
+        <>
           <li>
             Helped to re-platform CNN.com from Java to Node.js, improving
             feature velocity and resulting in more ergonomic and maintainable
@@ -165,18 +153,17 @@ export default {
           <li>
             Created a responsive styling library for many possible page layouts.
           </li>
-        </ul>
+        </>
       ),
       tags: ["JavaScript", "Node.js"],
     },
     {
       heading: "iostudio",
-      url: "https://iostudio.com",
       detail: "Web Developer",
       startDate: "January 2012",
       endDate: "March 2013",
-      contentHtml: (
-        <ul role="list">
+      contentMarkup: (
+        <>
           <li>
             Built client marketing websites and web apps for clients in an
             advertising agency environment.
@@ -184,39 +171,37 @@ export default {
           <li>
             Implemented the first responsive redesign of NationalGuard.com.
           </li>
-        </ul>
+        </>
       ),
       tags: ["JavaScript"],
     },
     {
       heading: "Fruit of the Loom",
-      url: "https://fruit.com",
       detail: "Web Developer",
       startDate: "October 2011",
       endDate: "January 2012",
-      contentHtml: (
-        <ul role="list">
+      contentMarkup: (
+        <>
           <li>Designed and developed a relaunch of Jerzees.com.</li>
           <li>
             Helped maintain all Fruit of the Loom websites, including Fruit.com.
           </li>
-        </ul>
+        </>
       ),
       tags: ["JavaScript"],
     },
     {
       heading: "2-Com",
-      url: "https://2-com.net",
       detail: "Designer/Developer",
       startDate: "March 2010",
       endDate: "October 2011",
-      contentHtml: (
-        <ul role="list">
+      contentMarkup: (
+        <>
           <li>
             Helped build a web app that generated print marketing materials for
             small businesses, using JavaScript and XML technologies.
           </li>
-        </ul>
+        </>
       ),
       tags: ["JavaScript"],
     },
@@ -224,12 +209,11 @@ export default {
   education: [
     {
       heading: "Western Kentucky University",
-      url: "https://wku.edu",
-      detail: <>B.A., Interactive Advertising & Graphic Design</>,
+      detail: "B.A., Interactive Advertising & Graphic Design",
       startDate: "August 2005",
       endDate: "December 2009",
-      contentHtml: (
-        <ul role="list">
+      contentMarkup: (
+        <>
           <li>
             Coursework included Digital Illustration, Motion Graphics,
             Typography, Creative Strategy, Journalism, Copywriting, and PR.
@@ -246,7 +230,7 @@ export default {
             designer.
           </li>
           <li>Graduated Summa Cum Laude (3.9 GPA).</li>
-        </ul>
+        </>
       ),
       tags: ["HTML", "CSS", "JavaScript"],
     },
