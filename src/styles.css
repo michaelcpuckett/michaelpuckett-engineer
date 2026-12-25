@@ -45,6 +45,7 @@
     flex-direction: column;
     -webkit-font-smoothing: subpixel-antialiased;
     text-rendering: optimizeLegibility;
+    background-color: var(--swatch--900);
   }
 
   :where(body) {
@@ -52,7 +53,6 @@
     flex-direction: column;
 
     @media screen {
-      background-color: var(--swatch--900);
       color: var(--swatch--0);
     }
   }
@@ -165,22 +165,5 @@
 
   ::selection {
     background-color: var(--swatch--700);
-  }
-}
-
-@layer components {
-  @media screen {
-    .glowing-background {
-      z-index: -1;
-      pointer-events: none;
-      position: absolute;
-      overflow: hidden;
-      inset: 0;
-      background:
-        radial-gradient(circle at 50% -10%, #ffffff24, #0000 38rem),
-        linear-gradient(#04001f2e, #04001fdb 72%);
-      position: absolute;
-      inset: 0;
-    }
   }
 }

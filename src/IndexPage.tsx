@@ -4,17 +4,14 @@ import data from "./data";
 
 export function IndexPage() {
   return (
-    <>
-      <div className="glowing-background"></div>
-      <div className="max-w-2xl self-center mx-8">
-        <Nav />
-        <Header />
-        <Main>
-          <ExperienceSection />
-          <EducationSection />
-        </Main>
-      </div>
-    </>
+    <div className="max-w-2xl self-center mx-8">
+      <Nav />
+      <Header />
+      <Main>
+        <ExperienceSection />
+        <EducationSection />
+      </Main>
+    </div>
   );
 }
 
@@ -62,8 +59,8 @@ function Main({ children }: React.PropsWithChildren) {
 
 function Nav() {
   return (
-    <nav className="flex-row flex-wrap justify-between gap-8 pt-16">
-      <div className="flex-row flex-wrap gap-8">
+    <nav className="flex-row flex-wrap justify-between gap-4 pt-8 md:pt-16">
+      <div className="flex-row flex-wrap gap-4">
         {data.externalLinks.map((link) => (
           <a
             key={link.href}
@@ -92,7 +89,9 @@ function Nav() {
 function Header() {
   return (
     <header role="banner" className="my-16 gap-4">
-      <h1 className="text-7xl font-bold text-center">{data.name}</h1>
+      <h1 className="text-6xl md:text-7xl font-bold text-center">
+        {data.name}
+      </h1>
       <div className="max-w-xl self-center">
         <p className="text-xl text-center text-balance">
           {data.descriptionMarkup}
@@ -132,7 +131,7 @@ function ExperienceSection() {
                 {item.contentMarkup}
               </ul>
               <h4 className="sr-only">Technologies Used</h4>
-              <ul className="gap-4 flex-row flex-wrap justify-end" role="list">
+              <ul className="gap-2 flex-row flex-wrap justify-end" role="list">
                 {item.tags.map((tag) => (
                   <li
                     key={tag}
