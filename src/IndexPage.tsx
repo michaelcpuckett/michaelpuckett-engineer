@@ -34,7 +34,7 @@ export function Head() {
       />
       <link
         rel="preload"
-        href="/hanken--bold.ttf"
+        href="/hanken--semibold.ttf"
         as="font"
         type="font/ttf"
         crossOrigin=""
@@ -89,7 +89,7 @@ function Nav() {
 function Header() {
   return (
     <header role="banner" className="my-16 gap-4">
-      <h1 className="text-6xl md:text-7xl font-bold text-center">
+      <h1 className="text-6xl md:text-7xl font-semibold text-center">
         {data.name}
       </h1>
       <div className="max-w-xl self-center">
@@ -121,7 +121,7 @@ function ExperienceSection() {
               <h3
                 id={id}
                 aria-owns={id + " " + id + "-detail"}
-                className="text-2xl font-bold"
+                className="text-2xl font-semibold"
               >
                 {item.heading}
               </h3>
@@ -170,7 +170,7 @@ function EducationSection() {
               <h3
                 id={id}
                 aria-owns={id + " " + id + "-detail"}
-                className="text-2xl font-bold"
+                className="text-2xl font-semibold"
               >
                 {item.heading}
               </h3>

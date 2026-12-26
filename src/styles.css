@@ -36,58 +36,33 @@
     }
   }
 
-  :where(html) {
-    -webkit-text-size-adjust: 100%;
-    -webkit-tap-highlight-color: transparent;
-    line-height: calc(1 + (1 / 3));
-    color-scheme: light;
-    display: flex;
-    flex-direction: column;
-    -webkit-font-smoothing: subpixel-antialiased;
-    text-rendering: optimizeLegibility;
+  body {
     background-color: var(--swatch--900);
-  }
-
-  :where(body) {
     display: flex;
     flex-direction: column;
+    font-family: "Hanken Grotesk", system-ui, sans-serif;
 
     @media screen {
       color: var(--swatch--0);
     }
   }
 
-  :where(style, script) {
-    display: contents;
-  }
-
-  :where(
-    address,
-    article,
-    aside,
-    blockquote,
-    dd,
-    details,
-    div,
-    dl,
-    dt,
-    fieldset,
-    figcaption,
-    figure,
-    footer,
-    form,
-    header,
-    hgroup,
-    hr,
-    main,
-    menu,
-    nav,
-    ol,
-    p,
-    pre,
-    section,
-    ul
-  ) {
+  article,
+  div,
+  header,
+  main,
+  nav,
+  p,
+  section,
+  ul,
+  li,
+  a,
+  p,
+  span,
+  strong,
+  h1,
+  h2,
+  h3 {
     align-content: flex-start;
     align-items: stretch;
     background-color: transparent;
@@ -107,59 +82,20 @@
     z-index: 0;
   }
 
-  :where(
-    a,
-    abbr,
-    b,
-    bdi,
-    bdo,
-    cite,
-    code,
-    data,
-    del,
-    dfn,
-    em,
-    i,
-    ins,
-    kbd,
-    label,
-    mark,
-    output,
-    q,
-    s,
-    p,
-    samp,
-    small,
-    span,
-    strong,
-    sub,
-    sup,
-    time,
-    u,
-    var,
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6
-  ) {
-    font-family: "Hanken Grotesk", system-ui, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: transparent;
-    border: 0 solid black;
-    box-sizing: border-box;
+  li {
+    display: list-item;
+    list-style: inherit;
+  }
+
+  a,
+  p,
+  span,
+  strong,
+  h1,
+  h2,
+  h3 {
     display: inline;
-    flex-shrink: 0;
-    list-style: none;
-    margin: 0;
-    min-height: 0;
-    min-width: 0;
-    padding: 0;
-    position: relative;
     text-align: start;
-    text-decoration: none;
     word-wrap: break-word;
   }
 
