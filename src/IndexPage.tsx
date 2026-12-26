@@ -66,7 +66,7 @@ function Nav() {
             key={link.href}
             href={link.href}
             target="_blank"
-            className="underline transition-colors underline-offset-4 hover:text-(--swatch--300)"
+            className="underline transition-colors underline-offset-4 hover:text-(--swatch--200)"
           >
             {link.text}
           </a>
@@ -77,7 +77,7 @@ function Nav() {
           key={link.href}
           href={link.href}
           target="_blank"
-          className="underline transition-colors underline-offset-4 hover:text-(--swatch--300)"
+          className="underline transition-colors underline-offset-4 hover:text-(--swatch--200)"
         >
           {link.text}
         </a>
