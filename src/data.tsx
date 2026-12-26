@@ -34,20 +34,10 @@ export default {
       detail: "Software Engineer",
       startDate: "January 2024",
       endDate: "Present",
-      contentMarkup: (
-        <>
-          <li>
-            Engineering scalable, high-performance applications for startups and
-            agencies, including native mobile apps with React Native and web
-            apps using Next.js.
-          </li>
-          <li>
-            Integrating AI-driven capabilities including intelligent
-            suggestions, personalized recommendations, and dynamic content
-            generation, leveraging embeddings and large language models.
-          </li>
-        </>
-      ),
+      bulletPoints: [
+        "Engineering scalable, high-performance applications for startups and agencies, including native mobile apps with React Native and web apps using Next.js.",
+        "Integrating AI-driven capabilities including intelligent suggestions, personalized recommendations, and dynamic content generation, leveraging embeddings and large language models.",
+      ],
       tags: ["React", "React Native", "Next.js", "TypeScript", "AI"],
     },
     {
@@ -55,29 +45,12 @@ export default {
       detail: "UX Engineer",
       startDate: "May 2021",
       endDate: "December 2023",
-      contentMarkup: (
-        <>
-          <li>
-            Developed production web interfaces with clean, efficient, and
-            maintainable TypeScript code, optimizing for performance and
-            scalability.
-          </li>
-          <li>
-            Subject Matter Expert (SME) for accessibility compliance,
-            championing inclusive design principles and ensuring that UIs met or
-            exceeded WCAG standards.
-          </li>
-          <li>
-            Played a pivotal role in multiple successful launches, including the
-            belonging.google domain, the pride.google domain, and the annual
-            Year in Search experience.
-          </li>
-          <li>
-            Architected coding scaffolds to simplify the creation of new
-            projects.
-          </li>
-        </>
-      ),
+      bulletPoints: [
+        "Developed production web interfaces with clean, efficient, and maintainable TypeScript code, optimizing for performance and scalability.",
+        "Subject Matter Expert (SME) for accessibility compliance, championing inclusive design principles and ensuring that UIs met or exceeded WCAG standards.",
+        "Played a pivotal role in multiple successful launches, including the belonging.google domain, the pride.google domain, and the annual Year in Search experience.",
+        "Architected coding scaffolds to simplify the creation of new projects.",
+      ],
       tags: ["TypeScript"],
     },
     {
@@ -85,19 +58,10 @@ export default {
       detail: "UI Architect",
       startDate: "August 2018",
       endDate: "May 2021",
-      contentMarkup: (
-        <>
-          <li>
-            Upgraded a large codebase to Vue 2 and integrated Firebase for
-            real-time changes that reflected immediately across open tabs and
-            devices.
-          </li>
-          <li>
-            Collaborated closely with designers and stakeholders to craft
-            architectural artifacts, including diagrams and documentation.
-          </li>
-        </>
-      ),
+      bulletPoints: [
+        "Upgraded a large codebase to Vue 2 and integrated Firebase for real-time changes that reflected immediately across open tabs and devices.",
+        "Collaborated closely with designers and stakeholders to craft architectural artifacts, including diagrams and documentation.",
+      ],
       tags: ["Vue"],
     },
     {
@@ -105,14 +69,9 @@ export default {
       detail: "Web Developer",
       startDate: "December 2016",
       endDate: "July 2018",
-      contentMarkup: (
-        <>
-          <li>
-            Built a library of accessible Vue 2 components for one of the
-            nation's largest health insurance companies.
-          </li>
-        </>
-      ),
+      bulletPoints: [
+        "Built a library of accessible Vue 2 components for one of the nation's largest health insurance companies.",
+      ],
       tags: ["Vue"],
     },
     {
@@ -120,22 +79,12 @@ export default {
       detail: "UI Engineer",
       startDate: "October 2013",
       endDate: "June 2016",
-      contentMarkup: (
-        <>
-          <li>
-            Built interfaces to support product launches and transactions on
-            Apple.com.
-          </li>
-          <li>
-            Led a successful project to harmonize competing corporate design
-            systems and implemented major pieces of a unified SCSS library.
-          </li>
-          <li>
-            Prepared coding guidelines for use by large engineering teams.
-          </li>
-          <li>Directed offshore teams to implement tools and libraries.</li>
-        </>
-      ),
+      bulletPoints: [
+        "Built interfaces to support product launches and transactions on Apple.com.",
+        "Led a successful project to harmonize competing corporate design systems and implemented major pieces of a unified SCSS library.",
+        "Prepared coding guidelines for use by large engineering teams.",
+        "Directed offshore teams to implement tools and libraries.",
+      ],
       tags: ["JavaScript"],
     },
     {
@@ -143,18 +92,10 @@ export default {
       detail: "Web Developer",
       startDate: "April 2013",
       endDate: "October 2013",
-      contentMarkup: (
-        <>
-          <li>
-            Helped to re-platform CNN.com from Java to Node.js, improving
-            feature velocity and resulting in more ergonomic and maintainable
-            code.
-          </li>
-          <li>
-            Created a responsive styling library for many possible page layouts.
-          </li>
-        </>
-      ),
+      bulletPoints: [
+        "Helped to re-platform CNN.com from Java to Node.js, improving feature velocity and resulting in more ergonomic and maintainable code.",
+        "Created a responsive styling library for many possible page layouts.",
+      ],
       tags: ["JavaScript", "Node.js"],
     },
     {
@@ -162,17 +103,10 @@ export default {
       detail: "Web Developer",
       startDate: "January 2012",
       endDate: "March 2013",
-      contentMarkup: (
-        <>
-          <li>
-            Built client marketing websites and web apps for clients in an
-            advertising agency environment.
-          </li>
-          <li>
-            Implemented the first responsive redesign of NationalGuard.com.
-          </li>
-        </>
-      ),
+      bulletPoints: [
+        "Built client marketing websites and web apps for clients in an advertising agency environment.",
+        "Implemented the first responsive redesign of NationalGuard.com.",
+      ],
       tags: ["JavaScript"],
     },
     {
@@ -180,14 +114,10 @@ export default {
       detail: "Web Developer",
       startDate: "October 2011",
       endDate: "January 2012",
-      contentMarkup: (
-        <>
-          <li>Designed and developed a relaunch of Jerzees.com.</li>
-          <li>
-            Helped maintain all Fruit of the Loom websites, including Fruit.com.
-          </li>
-        </>
-      ),
+      bulletPoints: [
+        "Designed and developed a relaunch of Jerzees.com.",
+        "Helped maintain all Fruit of the Loom websites, including Fruit.com.",
+      ],
       tags: ["JavaScript"],
     },
     {
@@ -195,14 +125,9 @@ export default {
       detail: "Designer/Developer",
       startDate: "March 2010",
       endDate: "October 2011",
-      contentMarkup: (
-        <>
-          <li>
-            Helped build a web app that generated print marketing materials for
-            small businesses, using JavaScript and XML technologies.
-          </li>
-        </>
-      ),
+      bulletPoints: [
+        "Helped build a web app that generated print marketing materials for small businesses, using JavaScript and XML technologies.",
+      ],
       tags: ["JavaScript"],
     },
   ],
@@ -212,26 +137,13 @@ export default {
       detail: "B.A., Interactive Advertising & Graphic Design",
       startDate: "August 2005",
       endDate: "December 2009",
-      contentMarkup: (
-        <>
-          <li>
-            Coursework included Digital Illustration, Motion Graphics,
-            Typography, Creative Strategy, Journalism, Copywriting, and PR.
-          </li>
-          <li>
-            Interned at Imagewest, WKU's design studio, as a web developer.
-          </li>
-          <li>
-            Interned for the municipal website for the City of Bowling Green, as
-            a web developer.
-          </li>
-          <li>
-            Interned at the College Heights Herald, WKU's newspaper, as a print
-            designer.
-          </li>
-          <li>Graduated Summa Cum Laude (3.9 GPA).</li>
-        </>
-      ),
+      bulletPoints: [
+        "Coursework included Digital Illustration, Motion Graphics, Typography, Creative Strategy, Journalism, Copywriting, and PR.",
+        "Interned at Imagewest, WKU's design studio, as a web developer.",
+        "Interned for the municipal website for the City of Bowling Green, as a web developer.",
+        "Interned at the College Heights Herald, WKU's newspaper, as a print designer.",
+        "Graduated Summa Cum Laude (3.9 GPA).",
+      ],
       tags: ["HTML", "CSS", "JavaScript"],
     },
   ],

@@ -1,7 +1,21 @@
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-import { defineConfig, type Plugin, type ViteDevServer } from "vite";
-import { renderStaticPage } from "./src/renderStatic";
+import {
+  defineConfig,
+  runnerImport,
+  type Plugin,
+  type ViteDevServer,
+} from "vite";
+
+type Renderer = typeof import("./src/renderStatic");
+
+// NativeWind's web runtime imports React Native internally.
+const webConfig = {
+  resolve: {
+    alias: [{ find: /^react-native$/, replacement: "react-native-web" }],
+    noExternal: ["nativewind", "react-native-css"],
+  },
+};
 
 function staticHtmlPlugin(): Plugin {
   let server: ViteDevServer | undefined;
@@ -12,9 +26,10 @@ function staticHtmlPlugin(): Plugin {
       server = viteServer;
     },
     async transformIndexHtml(html) {
+      const entry = "/src/renderStatic.tsx";
       const renderer = server
-        ? await server.ssrLoadModule("/src/renderStatic.tsx")
-        : { renderStaticPage };
+        ? ((await server.ssrLoadModule(entry)) as Renderer)
+        : (await runnerImport<Renderer>(entry, webConfig)).module;
       const { head, body } = renderer.renderStaticPage();
 
       return html
@@ -25,6 +40,7 @@ function staticHtmlPlugin(): Plugin {
 }
 
 export default defineConfig({
+  ...webConfig,
   publicDir: "dist",
   plugins: [react(), tailwindcss(), staticHtmlPlugin()],
   build: {
@@ -34,7 +50,9 @@ export default defineConfig({
     rollupOptions: {
       output: {
         assetFileNames(assetInfo) {
-          return assetInfo.name?.endsWith(".css") ? "styles.css" : "[name][extname]";
+          return assetInfo.name?.endsWith(".css")
+            ? "styles.css"
+            : "[name][extname]";
         },
       },
     },

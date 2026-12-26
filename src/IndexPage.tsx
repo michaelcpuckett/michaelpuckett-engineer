@@ -1,17 +1,18 @@
 import React from "react";
 import slugify from "react-slugify";
+import { Text, View } from "./components";
 import data from "./data";
 
 export function IndexPage() {
   return (
-    <div className="max-w-2xl self-center mx-8">
+    <View className="max-w-2xl self-center mx-8">
       <Nav />
       <Header />
       <Main>
         <ExperienceSection />
         <EducationSection />
       </Main>
-    </div>
+    </View>
   );
 }
 
@@ -34,7 +35,7 @@ export function Head() {
       />
       <link
         rel="preload"
-        href="/hanken--semibold.ttf"
+        href="/hanken--bold.ttf"
         as="font"
         type="font/ttf"
         crossOrigin=""
@@ -54,136 +55,186 @@ export function Head() {
 }
 
 function Main({ children }: React.PropsWithChildren) {
-  return <main className="gap-8 mb-16">{children}</main>;
+  return (
+    <View role="main" className="gap-8 mb-16">
+      {children}
+    </View>
+  );
 }
 
 function Nav() {
   return (
-    <nav className="flex-row flex-wrap justify-between gap-4 pt-8 md:pt-16">
-      <div className="flex-row flex-wrap gap-4">
+    <View
+      role="navigation"
+      className="flex-row flex-wrap justify-between gap-4 pt-8 md:pt-16"
+    >
+      <View className="flex-row flex-wrap gap-4">
         {data.externalLinks.map((link) => (
-          <a
+          <Text
             key={link.href}
             href={link.href}
-            target="_blank"
-            className="underline transition-colors underline-offset-4 hover:text-(--swatch--200)"
+            hrefAttrs={{ target: "_blank" }}
+            className="text-base underline transition-colors underline-offset-4 hover:text-(--swatch--200)"
           >
             {link.text}
-          </a>
+          </Text>
         ))}
-      </div>
+      </View>
       {data.internalLinks.map((link) => (
-        <a
+        <Text
           key={link.href}
           href={link.href}
-          target="_blank"
-          className="underline transition-colors underline-offset-4 hover:text-(--swatch--200)"
+          hrefAttrs={{ target: "_blank" }}
+          className="text-base underline transition-colors underline-offset-4 hover:text-(--swatch--200)"
         >
           {link.text}
-        </a>
+        </Text>
       ))}
-    </nav>
+    </View>
   );
 }
 
 function Header() {
   return (
-    <header role="banner" className="my-16 gap-4">
-      <h1 className="text-6xl md:text-7xl font-semibold text-center">
+    <View role="banner" className="my-16 gap-4">
+      <Text
+        role="heading"
+        aria-level={1}
+        className="text-6xl md:text-7xl font-semibold text-center"
+      >
         {data.name}
-      </h1>
-      <div className="max-w-xl self-center">
-        <p className="text-xl text-center text-balance">
+      </Text>
+      <View className="max-w-xl self-center">
+        <Text className="text-xl text-center text-balance">
           {data.descriptionMarkup}
-        </p>
-      </div>
-    </header>
+        </Text>
+      </View>
+    </View>
   );
 }
 
 function ExperienceSection() {
   return (
-    <section aria-labelledby="section-header-experience">
-      <h2 id="section-header-experience" className="sr-only">
+    <View role="region" aria-labelledby="section-header-experience">
+      <Text
+        role="heading"
+        aria-level={2}
+        id="section-header-experience"
+        className="sr-only"
+      >
         Experience
-      </h2>
-      <div role="list" className="gap-8">
+      </Text>
+      <View role="list" className="gap-8">
         {data.experience.map((item) => {
           const id = slugify(item.heading);
 
           return (
-            <div
+            <View
               role="listitem"
               className="border border-(--swatch--700) rounded-lg p-8"
               key={id}
               aria-labelledby={id}
             >
-              <h3
+              <Text
+                role="heading"
+                aria-level={3}
                 id={id}
                 aria-owns={id + " " + id + "-detail"}
                 className="text-2xl font-semibold"
               >
                 {item.heading}
-              </h3>
-              <p id={id + "-detail"}>{item.detail}</p>
+              </Text>
+              <Text id={id + "-detail"} className="text-base">
+                {item.detail}
+              </Text>
               <Dates startDate={item.startDate} endDate={item.endDate} />
-              <ul role="list" className="list-disc pl-4 my-4 gap-2">
-                {item.contentMarkup}
-              </ul>
-              <h4 className="sr-only">Technologies Used</h4>
-              <ul className="gap-2 flex-row flex-wrap justify-end" role="list">
+              <View role="list" className="pl-4 my-4 gap-2">
+                {item.bulletPoints.map((point, index) => (
+                  <View
+                    role="listitem"
+                    key={index}
+                    className="list-item list-disc"
+                  >
+                    <Text className="text-base">{point}</Text>
+                  </View>
+                ))}
+              </View>
+              <Text role="heading" aria-level={4} className="sr-only">
+                Technologies Used
+              </Text>
+              <View
+                role="list"
+                className="gap-2 flex-row flex-wrap justify-end"
+              >
                 {item.tags.map((tag) => (
-                  <li
+                  <View
+                    role="listitem"
                     key={tag}
                     className="text-xs border border-(--swatch--700) rounded-lg px-2 py-1"
-                    data-tag={tag.toLowerCase()}
                   >
-                    {tag}
-                  </li>
+                    <Text>{tag}</Text>
+                  </View>
                 ))}
-              </ul>
-            </div>
+              </View>
+            </View>
           );
         })}
-      </div>
-    </section>
+      </View>
+    </View>
   );
 }
 
 function EducationSection() {
   return (
-    <section aria-labelledby="section-header-education">
-      <h2 id="section-header-education" className="sr-only">
+    <View role="region" aria-labelledby="section-header-education">
+      <Text
+        role="heading"
+        aria-level={2}
+        id="section-header-education"
+        className="sr-only"
+      >
         Education
-      </h2>
-      <div role="list" className="gap-8">
+      </Text>
+      <View role="list" className="gap-8">
         {data.education.map((item) => {
           const id = slugify(item.heading);
 
           return (
-            <div
+            <View
               role="listitem"
               className="border border-(--swatch--700) rounded-lg p-8"
               key={id}
               aria-labelledby={id}
             >
-              <h3
+              <Text
+                role="heading"
+                aria-level={3}
                 id={id}
                 aria-owns={id + " " + id + "-detail"}
                 className="text-2xl font-semibold"
               >
                 {item.heading}
-              </h3>
-              <p id={id + "-detail"}>{item.detail}</p>
+              </Text>
+              <Text id={id + "-detail"} className="text-base">
+                {item.detail}
+              </Text>
               <Dates startDate={item.startDate} endDate={item.endDate} />
-              <ul role="list" className="list-disc pl-4 my-4 gap-2">
-                {item.contentMarkup}
-              </ul>
-            </div>
+              <View role="list" className="pl-4 my-4 gap-2">
+                {item.bulletPoints.map((point, index) => (
+                  <View
+                    role="listitem"
+                    key={index}
+                    className="list-item list-disc"
+                  >
+                    <Text className="text-base">{point}</Text>
+                  </View>
+                ))}
+              </View>
+            </View>
           );
         })}
-      </div>
-    </section>
+      </View>
+    </View>
   );
 }
 
@@ -194,14 +245,6 @@ function Dates({ startDate, endDate }: { startDate: string; endDate: string }) {
     month: "short",
   });
 
-  const longMonthFormatter = Intl.DateTimeFormat("en-US", {
-    month: "long",
-  });
-
-  const numericMonthFormatter = Intl.DateTimeFormat("en-US", {
-    month: "2-digit",
-  });
-
   const numericYearFormatter = Intl.DateTimeFormat("en-US", {
     year: "numeric",
   });
@@ -209,8 +252,6 @@ function Dates({ startDate, endDate }: { startDate: string; endDate: string }) {
   type DateParts = {
     isPresent: boolean;
     shortMonth: string;
-    longMonth: string;
-    numericMonth: string;
     year: string;
   };
 
@@ -218,14 +259,6 @@ function Dates({ startDate, endDate }: { startDate: string; endDate: string }) {
     isPresent: false,
     shortMonth:
       shortMonthFormatter
-        .formatToParts(new Date(startDate))
-        .find((part) => part.type === "month")?.value ?? "",
-    longMonth:
-      longMonthFormatter
-        .formatToParts(new Date(startDate))
-        .find((part) => part.type === "month")?.value ?? "",
-    numericMonth:
-      numericMonthFormatter
         .formatToParts(new Date(startDate))
         .find((part) => part.type === "month")?.value ?? "",
     year:
@@ -239,21 +272,11 @@ function Dates({ startDate, endDate }: { startDate: string; endDate: string }) {
     ...(isPresent
       ? {
           shortMonth: "",
-          longMonth: "",
-          numericMonth: "",
           year: "",
         }
       : {
           shortMonth:
             shortMonthFormatter
-              .formatToParts(new Date(endDate))
-              .find((part) => part.type === "month")?.value ?? "",
-          longMonth:
-            longMonthFormatter
-              .formatToParts(new Date(endDate))
-              .find((part) => part.type === "month")?.value ?? "",
-          numericMonth:
-            numericMonthFormatter
               .formatToParts(new Date(endDate))
               .find((part) => part.type === "month")?.value ?? "",
           year:
@@ -267,7 +290,7 @@ function Dates({ startDate, endDate }: { startDate: string; endDate: string }) {
     return (
       <>
         {isPresent ? "Present" : shortMonth}
-        {isPresent ? null : <span className="dates__date__year"> {year}</span>}
+        {isPresent ? null : <Text> {year}</Text>}
       </>
     );
   };
@@ -276,14 +299,8 @@ function Dates({ startDate, endDate }: { startDate: string; endDate: string }) {
   const endDateDisplay = getDisplayFormat(endDateParts);
 
   return (
-    <p>
-      <span>{startDateDisplay}</span>
-      <span> &ndash; </span>
-      {isPresent ? (
-        <span>{endDateDisplay}</span>
-      ) : (
-        <span>{endDateDisplay}</span>
-      )}
-    </p>
+    <Text className="text-base">
+      {startDateDisplay} &ndash; {endDateDisplay}
+    </Text>
   );
 }

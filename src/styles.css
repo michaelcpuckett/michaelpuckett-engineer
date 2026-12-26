@@ -1,5 +1,6 @@
 @layer theme, base, components, utilities;
 @import "tailwindcss";
+@import "nativewind/theme";
 
 @font-face {
   font-family: "Hanken Grotesk";
@@ -22,6 +23,7 @@
 @layer base {
   :root {
     @media screen {
+      color-scheme: dark;
       --swatch--1000: oklch(1.8148% 0.01111 280.28);
       --swatch--900: oklch(11.65% 0.07174 279.39);
       --swatch--800: oklch(21.577% 0.1314 281.19);
@@ -41,62 +43,17 @@
     display: flex;
     flex-direction: column;
     font-family: "Hanken Grotesk", system-ui, sans-serif;
+    line-height: 1.5;
 
     @media screen {
       color: var(--swatch--0);
     }
   }
 
-  article,
-  div,
-  header,
-  main,
-  nav,
-  p,
-  section,
-  ul,
-  li,
-  a,
-  p,
-  span,
-  strong,
-  h1,
-  h2,
-  h3 {
-    align-content: flex-start;
-    align-items: stretch;
-    background-color: transparent;
-    border: 0 solid black;
-    box-sizing: border-box;
-    display: flex;
-    flex-basis: auto;
-    flex-direction: column;
-    flex-shrink: 0;
-    list-style: none;
-    margin: 0;
-    min-height: 0;
-    min-width: 0;
-    padding: 0;
-    position: relative;
-    text-decoration: none;
-    z-index: 0;
-  }
-
-  li {
-    display: list-item;
-    list-style: inherit;
-  }
-
-  a,
-  p,
-  span,
-  strong,
-  h1,
-  h2,
-  h3 {
-    display: inline;
-    text-align: start;
-    word-wrap: break-word;
+  body * {
+    font-family: inherit;
+    color: inherit;
+    line-height: inherit;
   }
 
   ::selection {
